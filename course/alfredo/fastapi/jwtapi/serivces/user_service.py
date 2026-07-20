@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 from typing import List
 
 from course.alfredo.fastapi.jwtapi.schemas.user_dto import UserDto
+from course.alfredo.fastapi.jwtapi.schemas.user_request import UserRequest
 
 
 class UserService(ABC):
@@ -19,5 +20,5 @@ class UserService(ABC):
         pass
 
     @abstractmethod
-    def create(self, user: UserDto) -> UserDto:
+    def create(self, user: UserRequest) -> UserRequest:
         pass

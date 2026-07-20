@@ -3,6 +3,7 @@ from fastapi.params import Depends
 
 from course.alfredo.fastapi.jwtapi.config.db import SessionLocal
 from course.alfredo.fastapi.jwtapi.repositories.sqlalchemy_user_repository import SQLAlchemyUserRepository
+from course.alfredo.fastapi.jwtapi.repositories.user_repository import UserRepository
 from course.alfredo.fastapi.jwtapi.serivces.user_service import UserService
 from course.alfredo.fastapi.jwtapi.serivces.user_service_impl import UserServiceImpl
 
@@ -15,6 +16,10 @@ def get_db():
     finally:
         db.close()
 
-def get_service(db: Session = Depends(get_db)) -> UserService:
-    return UserServiceImpl(SQLAlchemyUserRepository(db),db=db)
+def get_repository(db: Session = Depends(get_db)) -> UserRepository:
+    return SQLAlchemyUserRepository(db)
+
+def get_service(db: Session = Depends(get_db),
+                repository: UserRepository = Depends(get_repository)) -> UserService:
+    return UserServiceImpl(repository, db)
 

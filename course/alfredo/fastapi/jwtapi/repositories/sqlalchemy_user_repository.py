@@ -12,7 +12,7 @@ class SQLAlchemyUserRepository(UserRepository):
 
     def find_all(self) -> List[User]:
         stmt = select(User).order_by(User.id.asc())
-        return list(self._db.scalar(stmt).all())
+        return list(self._db.scalars(stmt).all())
 
     def find_by_id(self, user_id: int) -> Optional[User]:
         return self._db.get(User, user_id)

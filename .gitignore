@@ -1,0 +1,56 @@
+# Entorno virtual
+.venv/
+venv/
+env/
+
+# Variables de entorno
+.env
+
+# Archivos Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Archivos compilados
+*.so
+*.pyd
+*.dll
+
+# Distribución / empaquetado
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Archivos de cobertura y testing
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Caché de herramientas
+.mypy_cache/
+.ruff_cache/
+
+# VS Code
+# .vscode/
+
+# PyCharm
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Base de datos SQLite
+*.db
+*.sqlite3
+
+# Alembic (opcional)
+# Si usarás migraciones, NO ignores estas carpetas
+# migrations/versions/*.py
+
+# Archivos temporales
+tmp/
+temp/

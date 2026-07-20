@@ -5,6 +5,7 @@ from course.alfredo.fastapi.jwtapi.entities.user import User
 from course.alfredo.fastapi.jwtapi.repositories.user_repository import UserRepository
 from course.alfredo.fastapi.jwtapi.schemas.user_dto import UserDto
 from course.alfredo.fastapi.jwtapi.schemas.user_request import UserRequest
+from course.alfredo.fastapi.jwtapi.security.passwords import hash_password
 from course.alfredo.fastapi.jwtapi.serivces.user_service import UserService
 
 
@@ -32,7 +33,7 @@ class UserServiceImpl(UserService):
     def create(self, user: UserRequest) -> UserDto:
         if self._repo.find_by_email(str(user.email)):
             raise ValueError('Email ya existe')
-        user_entity = User(email=user.email, password=user.password)
+        user_entity = User(email=user.email, password= hash_password(user.password))
         try:
             self._repo.create(user_entity)
             self._db.commit()

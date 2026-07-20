@@ -2,7 +2,7 @@
 
 from fastapi import APIRouter, HTTPException, status
 from fastapi.params import Depends
-
+from fastapi.security import OAuth2PasswordRequestForm
 from course.alfredo.fastapi.jwtapi.dependencies.di import get_repository
 from course.alfredo.fastapi.jwtapi.repositories.user_repository import UserRepository
 from course.alfredo.fastapi.jwtapi.schemas.auth import TokenDto, LogInRequest
@@ -19,3 +19,10 @@ def login(data: LogInRequest, repository: UserRepository = Depends(get_repositor
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, detail="Credenciales invalidas")
     token = create_access_token(subject=str(user.id))
     return TokenDto(access_token=token)
+
+@router.post("/token/form", response_model=TokenDto)
+def login_form(data_form: OAuth2PasswordRequestForm = Depends(), repository: UserRepository = Depends(get_repository)):
+    return login(LogInRequest.model_validate({
+        "email": data_form.username,
+        "password": data_form.password
+    }), repository)

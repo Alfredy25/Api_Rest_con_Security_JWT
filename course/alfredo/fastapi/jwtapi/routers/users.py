@@ -12,6 +12,7 @@ from course.alfredo.fastapi.jwtapi.serivces.user_service import UserService
 
 router = APIRouter()
 
+
 @router.get('/', response_model=List[UserDto])
 def list_users(service: UserService = Depends(get_service),
                current_user = Depends(get_current_user)):
